@@ -15,7 +15,11 @@ const REVIEW =
 
 const MAX_CHARS = 199;
 const here = dirname(fileURLToPath(import.meta.url));
-const outFile = join(here, "output", "entry.txt");
+// The grader runs this from a read-only copy of the repo and hands us a
+// writable output folder through MAKEFUN_OUTPUT_DIR; writing next to the
+// program would fail there. Locally we fall back to ./output by the code.
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? join(here, "output");
+const outFile = join(outDir, "entry.txt");
 
 function checkLine(text: string): void {
   if (text.length === 0) throw new Error("review is empty");
